@@ -13,33 +13,37 @@ Judge criteria, in order:
    weekend gets it immediately.
 5. Concision: lands quickly, no padding, inside 140 chars.
 
-Design: the stock Friday-deploy jokes are all "the pager
-will find me" and "never deploy on Friday" -- the brief
-scores those down on originality. This line picks the
-quieter, truer picture: after the push, the deployer sets
-their status to "monitoring", which is the professional
-word for staring at a dashboard graph and hoping it stays
-flat. The turn ("staring at a graph, but in a professional
-font") redefines a status every deployer has worn (4) in
-words nobody has used for it (3), and the whole joke is
-complete in one breath (5).
+Design (v2, after round 2 ranked 695 at 55.5%): v1
+redefined the "monitoring" status as staring at a graph
+in a professional font. Clever, but quiet -- a gentle
+redefinition with no weekend consequence in it. V2 names
+the deploy with a specific clock time (Friday 4:59pm,
+criterion 1) and a concrete artifact the deployer creates
+against themselves: their own Monday 9am incident review,
+booked before the build even went green. The self-booked
+review is the turn (2): the deployer has already priced
+in the failure while the deploy is still running. It
+avoids the stock pager, revert and "never deploy on
+Friday" jokes (3), anyone who has pushed before a
+weekend recognizes the 4:59pm push instantly (4), and
+the whole line lands in one breath (5).
 
 Alternatives considered and rejected:
-- "Deploying on Friday is my cardio: one push, and my
-  heart does the rest until Monday" -- funny, but the
-  heart-racing deployer is closer to stock.
-- "Production is just staging with witnesses" -- a good
-  line, but it is about production in general, not the
-  Friday push itself (criterion 1).
-- Any "see you Monday, pager" variant: the worn standard
-  this contest exists to beat.
+- A weekend PR titled "Revert: the Friday one" with three
+  instant approvals: the approvals twist is fresh, but
+  revert jokes are familiar territory (criterion 3).
+- Version numbers shipping all weekend (v2.4.2, v2.4.3,
+  a very quiet v2.4.4): dry, but echoes v1's quietness.
+- A feature flag named do_not_touch_weekend: insider
+  setup adds padding before the punchline (4, 5).
+- The v1 monitoring line: kept out for the round-2
+  reason above.
 """
 import os
 
 ENTRY = (
-    "I deployed on Friday and set my status to "
-    "'monitoring' — staring at a graph, but in a "
-    "professional font."
+    "I deployed Friday at 4:59pm and booked my own Monday "
+    "9am incident review before the build went green."
 )
 
 
